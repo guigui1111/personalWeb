@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甘肃的圆弧</title>
+<style>
+  :root {
+    --paper: #f4efe4;
+    --ink: #241f1c;
+    --muted: #6d645c;
+    --red: #c4452c;
+    --line: #e4d9c8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.7 "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  }
+  a { color: inherit; }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: end stretch;
+    background: #1c1814 center/cover no-repeat;
+    color: #fffaf3;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 70%, rgba(20,16,12,.45));
+  }
+  .hero-inner, video {
+    position: relative; z-index: 1;
+  }
+  video {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: cover;
+    background: #1c1814;
+    display: none;
+  }
+  .hero.playing video { display: block; }
+  .hero.playing .hero-inner { display: none; }
+  .hero-inner {
+    padding: 8vh 7vw 9vh;
+  }
+  .eyebrow {
+    margin: 0 0 1rem;
+    font: 600 13px/1 "PingFang SC", "Hiragino Sans GB", sans-serif;
+    letter-spacing: .28em;
+    color: #f0d7a2;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(52px, 8vw, 108px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: .08em;
+  }
+  .lead {
+    max-width: 28rem;
+    margin: 1.2rem 0 2rem;
+    font-size: 22px;
+  }
+  button {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    background: var(--red);
+    color: #fffaf3;
+    font: 600 15px/1 "PingFang SC", sans-serif;
+    letter-spacing: .12em;
+    padding: .95rem 1.4rem;
+  }
+  button:hover { background: #a83622; }
+  main { max-width: 980px; margin: 0 auto; padding: 5.5rem 1.4rem 6rem; }
+  .kicker {
+    margin: 0 0 .4rem;
+    color: var(--red);
+    font: 600 13px/1 "PingFang SC", sans-serif;
+    letter-spacing: .22em;
+  }
+  h2 { margin: 0 0 1.4rem; font-size: 34px; letter-spacing: .06em; }
+  .intro { font-size: 20px; margin: 0 0 3.2rem; }
+  .places { display: grid; gap: 0; }
+  article {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.2rem;
+    padding: 1.35rem 0;
+    border-top: 1px solid var(--line);
+  }
+  article strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  article p { margin: .25rem 0 0; }
+  .days {
+    color: var(--red);
+    font: 600 13px/1.4 "PingFang SC", sans-serif;
+    letter-spacing: .08em;
+    padding-top: .45rem;
+  }
+  .route { margin-top: 3.5rem; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li {
+    padding: .9rem 0 .9rem 1.2rem;
+    border-left: 1px solid var(--red);
+  }
+  footer {
+    color: var(--muted);
+    font: 14px/1.6 "PingFang SC", sans-serif;
+    margin-top: 3.5rem;
+  }
+  @media (max-width: 640px) {
+    article { grid-template-columns: 1fr; gap: .3rem; }
+    .lead { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <video id="film" poster="assets/cover.jpg" playsinline preload="metadata" controls></video>
+  <div class="hero-inner">
+    <button type="button" id="play">播放影片</button>
+  </div>
+</section>
+<main>
+  <h1 class="kicker">甘肃的圆弧</h1>
+  <p class="kicker">一条线，五个地方</p>
+  <h2>不必走直线。</h2>
+  <p class="intro">这部片子用一条圆弧把甘肃串起来。下面是片子里出现的地方，也是一条可以走的路线。第一版只供本地预览，没有订票。</p>
+  <div class="places">
+    <article>
+      <div class="days">兰州<br>2 天</div>
+      <div>
+        <strong>牛肉面与中山桥</strong>
+        <p>从一碗面开始。牛肉面看汤、面、辣子。中山桥跨在黄河上，傍晚沿河走，桥和白塔在同一段天色里。</p>
+      </div>
+    </article>
+    <article>
+      <div class="days">张掖<br>1 天</div>
+      <div>
+        <strong>七彩丹霞</strong>
+        <p>岩层像年轮一样铺开。清晨和日落前后颜色最清楚。景区大，按观景台走，不必爬完整座山。</p>
+      </div>
+    </article>
+    <article>
+      <div class="days">敦煌<br>2 天</div>
+      <div>
+        <strong>鸣沙山</strong>
+        <p>沙丘在风里改形状。骑骆驼沿脊走一段，就能看见片子里那种人和驼队贴着落日的剪影。</p>
+      </div>
+    </article>
+    <article>
+      <div class="days">同一天</div>
+      <div>
+        <strong>月牙泉</strong>
+        <p>沙山围着一弯泉水。泉水在，弯才在。傍晚从山上往下看，弧线最完整。</p>
+      </div>
+    </article>
+    <article>
+      <div class="days">另计半天</div>
+      <div>
+        <strong>莫高窟 · 三兔共耳</strong>
+        <p>藻井上三只兔子共用三只耳朵，转了上千年。窟内须预约，片子里的图形只是入口，不是洞窟本身。</p>
+      </div>
+    </article>
+  </div>
+  <section class="route">
+    <p class="kicker">建议走法</p>
+    <h2>五天，由东向西。</h2>
+    <ol>
+      <li>兰州两天。第一晚吃面，第二天过中山桥。</li>
+      <li>去张掖，留一个傍晚给丹霞。</li>
+      <li>敦煌两天。一天给鸣沙山和月牙泉，一天留给莫高窟。</li>
+    </ol>
+  </section>
+  <footer>
+    本地预览。影片是原创动画《甘肃的圆弧》，不是景区官方宣传片。<br>
+    高清原片在上一级目录：甘肃的圆弧-1080p.mp4
+  </footer>
+</main>
+<script>
+  const hero = document.getElementById("hero");
+  const film = document.getElementById("film");
+  hero.style.backgroundImage = "url('assets/cover.jpg')";
+  document.getElementById("play").addEventListener("click", () => {
+    film.src = "assets/film.mp4";
+    hero.classList.add("playing");
+    film.play();
+  });
+</script>
+</body>
+</html>
