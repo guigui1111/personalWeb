@@ -35,10 +35,10 @@
     position: absolute; inset: 0;
     background: linear-gradient(180deg, transparent 70%, rgba(20,16,12,.45));
   }
-  .hero-inner, video {
+  .hero-inner, .hero video {
     position: relative; z-index: 1;
   }
-  video {
+  .hero video {
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -69,17 +69,35 @@
     margin: 1.2rem 0 2rem;
     font-size: 22px;
   }
-  button {
-    appearance: none;
-    border: 0;
-    cursor: pointer;
+  .play {
+    display: inline-block;
     background: var(--red);
     color: #fffaf3;
+    text-decoration: none;
     font: 600 15px/1 "PingFang SC", sans-serif;
     letter-spacing: .12em;
     padding: .95rem 1.4rem;
   }
-  button:hover { background: #a83622; }
+  .play:hover { background: #a83622; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+    margin: 0 0 3.4rem;
+  }
+  .pair figure { margin: 0; }
+  .pair video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1c1814;
+    display: block;
+  }
+  .pair figcaption { margin-top: .75rem; }
+  .pair strong { display: block; font-size: 22px; }
+  .pair span {
+    color: var(--muted);
+    font: 14px/1.5 "PingFang SC", sans-serif;
+  }
   main { max-width: 980px; margin: 0 auto; padding: 5.5rem 1.4rem 6rem; }
   .kicker {
     margin: 0 0 .4rem;
@@ -120,20 +138,40 @@
     font: 14px/1.6 "PingFang SC", sans-serif;
     margin-top: 3.5rem;
   }
-  @media (max-width: 640px) {
-    article { grid-template-columns: 1fr; gap: .3rem; }
+  @media (max-width: 720px) {
+    article, .pair { grid-template-columns: 1fr; }
+    article { gap: .3rem; }
     .lead { font-size: 18px; }
   }
 </style>
 </head>
 <body>
 <section class="hero" id="hero">
-  <video id="film" poster="assets/cover.jpg" playsinline preload="metadata" controls></video>
   <div class="hero-inner">
-    <button type="button" id="play">播放影片</button>
+    <a class="play" href="#compare">看两版对照</a>
   </div>
 </section>
 <main>
+  <section id="compare">
+    <p class="kicker">两版对照</p>
+    <h2>同一弯，两种画法。</h2>
+    <div class="pair">
+      <figure>
+        <video controls playsinline preload="metadata" poster="assets/cover.jpg" src="assets/film.mp4"></video>
+        <figcaption>
+          <strong>手绘版 · 甘肃的圆弧</strong>
+          <span>48 秒 · 纸本动画</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="assets/yuewan.jpg" src="assets/yuewan.mp4"></video>
+        <figcaption>
+          <strong>高清版 · 一弯月</strong>
+          <span>22 秒 · 网上 GPT 生成</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
   <h1 class="kicker">甘肃的圆弧</h1>
   <p class="kicker">一条线，五个地方</p>
   <h2>不必走直线。</h2>
@@ -185,19 +223,11 @@
     </ol>
   </section>
   <footer>
-    本地预览。影片是原创动画《甘肃的圆弧》，不是景区官方宣传片。<br>
-    高清原片在上一级目录：甘肃的圆弧-1080p.mp4
+    两支片子都不是景区官方宣传片。手绘版是纸本动画，高清版由网上 GPT 生成画面。
   </footer>
 </main>
 <script>
-  const hero = document.getElementById("hero");
-  const film = document.getElementById("film");
-  hero.style.backgroundImage = "url('assets/cover.jpg')";
-  document.getElementById("play").addEventListener("click", () => {
-    film.src = "assets/film.mp4";
-    hero.classList.add("playing");
-    film.play();
-  });
+  document.getElementById("hero").style.backgroundImage = "url('assets/cover.jpg')";
 </script>
 </body>
 </html>
